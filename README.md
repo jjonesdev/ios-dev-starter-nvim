@@ -119,6 +119,16 @@ Then run:
 
 Press `<C-r>` inside the device picker to refresh its device list.
 
+xcodebuild.nvim stores its logs, result bundles, device cache, and debugger
+state under Neovim's data directory rather than inside the project. The
+SourceKit-LSP integration still generates a machine-specific `buildServer.json`
+in the project root. Ignore it locally without changing the team's
+`.gitignore`:
+
+```bash
+printf "buildServer.json\n" >> .git/info/exclude
+```
+
 ## Key Bindings
 
 `<leader>` is the Space key. Tap it once and pause to open WhichKey. Press
