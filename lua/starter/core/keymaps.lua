@@ -71,5 +71,17 @@ keymap.set("n", "<A-s>", "<cmd>silent cc | silent cp<cr>zz", { desc = "Jump to p
 
 -- other
 keymap.set("n", "<leader>mm", "<cmd>messages<cr>", { desc = "Show messages" })
+keymap.set("n", "<leader>gr", function()
+  if vim.fn.executable("tuicr") == 0 then
+    vim.notify("TUICR is not installed. Run: brew install tuicr", vim.log.levels.ERROR)
+    return
+  end
+
+  local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
+  require("starter.terminal").open({ "tuicr", "--working-tree" }, {
+    cwd = root,
+    title = " TUICR ",
+  })
+end, { desc = "Review working tree" })
 keymap.set("n", "}", '<cmd>execute "keepjumps norm! }"<cr>', { desc = "Next Paragraph" })
 keymap.set("n", "{", '<cmd>execute "keepjumps norm! {"<cr>', { desc = "Previous Paragraph" })

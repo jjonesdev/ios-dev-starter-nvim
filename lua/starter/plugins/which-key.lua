@@ -35,6 +35,10 @@ return {
       { "<leader>xC", desc = "Show code coverage report" },
       { "<leader>xq", desc = "Show quickfix list" },
 
+      -- Git
+      { "<leader>gg", desc = "Open LazyGit" },
+      { "<leader>gr", desc = "Review working tree" },
+
       -- Debugging
       { "<leader>b", desc = "Toggle breakpoint" },
       { "<leader>B", desc = "Toggle message breakpoint" },
