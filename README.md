@@ -1,59 +1,172 @@
-# ios-dev-starter-nvim
+# iOS Neovim
 
-This a repository with a sample config that provides all features required to develop iOS and macOS apps in Neovim.
+A Neovim configuration for day-to-day iOS and macOS development. It includes
+Xcode project workflows, SourceKit-LSP, simulator builds and runs, LLDB
+debugging, tests, diagnostics, formatting, linting, code coverage, and an
+Xcode Dark High Contrast-inspired interface.
+
+This repository started as a fork of
+[wojciech-kulik/ios-dev-starter-nvim](https://github.com/wojciech-kulik/ios-dev-starter-nvim).
 
 ## Requirements
 
-- [XcodeProjectCLI](https://github.com/wojciech-kulik/XcodeProjectCLI) - to manage Xcode project file
-- [xcode-build-server](https://github.com/SolaWing/xcode-build-server) - build your project in Xcode, clone the repository, unzip, and run this tool for your project
-- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) - to debug on physical devices and/or run apps on devices below iOS 17
-- [SwiftLint](https://github.com/realm/SwiftLint) - code linter
-- [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) - code formatter
-- [xcbeautify](https://github.com/cpisciotta/xcbeautify) - Xcode logs formatter
-- [coreutils](https://formulae.brew.sh/formula/coreutils) - allows to print macOS app logs without attached debugger
+- macOS with Xcode 26 or Xcode 27
+- Neovim 0.12 or newer
+- A terminal with true-color and Nerd Font support
+- [XcodeProjectCLI](https://github.com/wojciech-kulik/XcodeProjectCLI)
+- [xcode-build-server](https://github.com/SolaWing/xcode-build-server)
+- [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) for physical-device workflows
+- [SwiftLint](https://github.com/realm/SwiftLint)
+- [SwiftFormat](https://github.com/nicklockwood/SwiftFormat)
+- [xcbeautify](https://github.com/cpisciotta/xcbeautify)
 
-## Installation
+Install the command-line dependencies with Homebrew and `pipx`:
 
-Please make sure to install all dependencies and get familiar with [README.md from xcodebuild.nvim repository](https://github.com/wojciech-kulik/xcodebuild.nvim).
-
-```
-brew install xcp xcode-build-server xcbeautify swiftformat swiftlint pipx rg jq coreutils
+```bash
+brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint \
+  pipx ripgrep fd jq coreutils
 pipx install pymobiledevice3
 ```
 
-## Trying Out This Config
+The interface was designed with **Lilex Nerd Font Mono Medium**. Any Nerd Font
+will work, but icon alignment and text weight may differ.
 
-If you want to just try this config without affecting your own. You can check out this repository to your `~/.config` directory and run:
+## Use It as Your Default Neovim Configuration
+
+Back up an existing configuration first, if you have one:
 
 ```bash
+mv ~/.config/nvim ~/.config/nvim.backup
+```
+
+Then clone this repository into Neovim's default configuration directory:
+
+```bash
+git clone https://github.com/jjonesdev/ios-dev-starter-nvim.git ~/.config/nvim
+nvim
+```
+
+Lazy.nvim will install the plugins on the first launch. The custom
+`xcode-dark-hc` colorscheme is already selected in `init.lua`, so no additional
+theme configuration is required.
+
+To update the configuration later:
+
+```bash
+git -C ~/.config/nvim pull --ff-only
+```
+
+### Use Only the Theme in Another Configuration
+
+Copy `colors/xcode-dark-hc.lua` into the `colors` directory of your existing
+Neovim configuration, then load it before plugins that derive their colors from
+the active theme:
+
+```lua
+vim.cmd.colorscheme("xcode-dark-hc")
+```
+
+The colorscheme provides general Neovim, Tree-sitter, LSP, diagnostic, DAP,
+Telescope, nvim-tree, completion, and WhichKey highlights. Swift receives extra
+Tree-sitter and SourceKit semantic-token mappings to more closely match Xcode's
+project-symbol and system-symbol distinctions.
+
+## Keep It Isolated Instead
+
+To try the configuration without replacing `~/.config/nvim`:
+
+```bash
+git clone https://github.com/jjonesdev/ios-dev-starter-nvim.git \
+  ~/.config/ios-dev-starter-nvim
 NVIM_APPNAME=ios-dev-starter-nvim nvim
 ```
 
-## Basic Key Bindings
+## Xcode Selection
 
-`<leader>` = `space`
+The configuration uses the Xcode selected by `xcode-select` or the
+`DEVELOPER_DIR` environment variable. Restart Neovim after switching Xcode so
+`xcodebuild`, `xcrun`, SourceKit-LSP, LLDB, and the simulator runtime all come
+from the same installation.
 
-- `<leader>X` - open `xcodebuild.nvim` picker with project actions
-- `<leader>xf` - to open Project Manager and manage files
-- `<leader>dd` - build, run & debug app
-- `<leader>dt` - debug tests
-- `<leader>xr` - build & run
-- `<leader>xb` - build project
-- `<leader>xt` - run tests
-- `<leader>xc` - toggle code coverage
-- `<leader>xC` - show code coverage report
-- `<leader>b` - toggle breakpoint
-- `<leader>e` - nvim-tree
-- `<leader>fg` - Telescope grep
-- `<leader>ff` - Telescope find file
-- `<leader>tt` - toggle Trouble
+The pinned `xcodebuild.nvim` fork recognizes destination output from both Xcode
+26 and Xcode 27. It does not hard-code an Xcode version; it accepts both the old
+and new destination section headers.
 
-## Full Tutorial
+## First Project Setup
 
-This repository is a complementary project for my blog post: [The Complete Guide To iOS & macOS Development In Neovim](https://wojciechkulik.pl/ios/the-complete-guide-to-ios-macos-development-in-neovim).
+Open Neovim from the directory containing the Xcode project or workspace:
 
-Please read it to learn how to use this config.
+```bash
+cd /path/to/MyApp
+nvim .
+```
 
-## Xcodebuild.nvim
+Then run:
 
-If you already have your setup, you may want to check out just my [xcodebuild.nvim](https://github.com/wojciech-kulik/xcodebuild.nvim) plugin that adds actions like build, run, and test for iOS and macOS apps to your Neovim.
+```vim
+:XcodebuildSetup
+:checkhealth
+```
+
+Press `<C-r>` inside the device picker to refresh its device list.
+
+## Key Bindings
+
+`<leader>` is the Space key. Pause after pressing it to open WhichKey, or press
+`<leader>?` to show buffer-local mappings.
+
+### Xcode
+
+- `<leader>X` — show all Xcodebuild actions
+- `<leader>xf` — manage the Xcode project
+- `<leader>xb` — build
+- `<leader>xB` — build for testing
+- `<leader>xr` — build and run
+- `<leader>xt` — run tests; in visual mode, run selected tests
+- `<leader>xT` — run the current test class
+- `<leader>xd` — select a device
+- `<leader>xp` — select a test plan
+- `<leader>xl` — toggle build logs
+- `<leader>xe` — toggle the test explorer
+- `<leader>xc` — toggle code coverage
+- `<leader>xC` — show the code coverage report
+- `<leader>xq` — show the quickfix list
+
+### Debugging
+
+- `<leader>b` — toggle a breakpoint
+- `<leader>B` — toggle a message breakpoint
+- `<leader>dd` — build and debug
+- `<leader>dr` — debug without rebuilding
+- `<leader>dt` — debug tests
+- `<leader>dT` — debug the current test class
+- `<leader>dx` — terminate the debugger
+
+Step, continue, hover, and evaluation mappings appear under `<leader>d` while a
+debug session is active.
+
+### Navigation and Tools
+
+- `<leader>e` — toggle the file tree
+- `<leader>ff` — find files
+- `<leader>fg` — live grep
+- `<leader>tt` — toggle Trouble/quickfix results
+- `<leader>mp` — format the current buffer or visual selection
+- `<leader>ml` — lint the current buffer
+- `<leader>mm` — show Neovim messages
+- `<leader>w` — save all changes
+
+## Formatting and Linting
+
+Formatting and linting are manual. This configuration does not format on save.
+Use visual mode with `<leader>mp` when you want SwiftFormat to operate on a
+selection, and review the diff before committing changes in established
+codebases.
+
+SwiftLint reads the project's own configuration when present. SwiftFormat uses
+the project's configuration when present; otherwise its defaults apply.
+
+## More Information
+
+- [xcodebuild.nvim documentation](https://github.com/wojciech-kulik/xcodebuild.nvim)
+- [The Complete Guide to iOS & macOS Development in Neovim](https://wojciechkulik.pl/ios/the-complete-guide-to-ios-macos-development-in-neovim)

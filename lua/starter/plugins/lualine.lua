@@ -4,6 +4,35 @@ return {
   config = function()
     local lualine = require("lualine")
 
+    local colors = {
+      background = "#292a30",
+      surface = "#2f3239",
+      muted = "#696a6e",
+      foreground = "#e0e0e1",
+    }
+
+    local function active_mode()
+      return {
+        a = { fg = colors.foreground, bg = colors.surface },
+        b = { fg = colors.muted, bg = colors.surface },
+        c = { fg = colors.foreground, bg = colors.surface },
+      }
+    end
+
+    local xcode_dark_hc = {
+      normal = active_mode(),
+      insert = active_mode(),
+      visual = active_mode(),
+      replace = active_mode(),
+      command = active_mode(),
+      terminal = active_mode(),
+      inactive = {
+        a = { fg = colors.muted, bg = colors.surface },
+        b = { fg = colors.muted, bg = colors.surface },
+        c = { fg = colors.muted, bg = colors.surface },
+      },
+    }
+
     local function xcodebuild_device()
       if vim.g.xcodebuild_platform == "macOS" then
         return " macOS"
@@ -19,7 +48,7 @@ return {
     lualine.setup({
       options = {
         globalstatus = true,
-        theme = "auto",
+        theme = xcode_dark_hc,
         symbols = {
           alternate_file = "#",
           directory = "",
@@ -34,7 +63,7 @@ return {
       sections = {
         lualine_a = {
           -- { "mode" },
-          { "filename" },
+          { "filename", color = { fg = colors.background, bg = "#dbbbfe", gui = "bold" } },
         },
         lualine_b = {
           { "diagnostics" },
@@ -47,15 +76,15 @@ return {
         },
         lualine_c = {},
         lualine_x = {
-          { "' ' .. vim.g.xcodebuild_last_status", color = { fg = "#a6e3a1" } },
-          -- { "'󰙨 ' .. vim.g.xcodebuild_test_plan", color = { fg = "#a6e3a1", bg = "#161622" } },
-          { xcodebuild_device, color = { fg = "#f9e2af", bg = "#161622" } },
+          { "' ' .. vim.g.xcodebuild_last_status", color = { fg = "#78c2b3" } },
+          -- { "'󰙨 ' .. vim.g.xcodebuild_test_plan", color = { fg = "#78c2b3", bg = "#292a30" } },
+          { xcodebuild_device, color = { fg = "#6bdfff", bg = colors.surface } },
         },
         lualine_y = {
-          { "branch" },
+          { "branch", color = { fg = "#b182eb" } },
         },
         lualine_z = {
-          { "location" },
+          { "location", color = { fg = colors.background, bg = "#dbbbfe", gui = "bold" } },
         },
       },
       inactive_sections = {
