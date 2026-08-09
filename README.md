@@ -23,7 +23,8 @@ This repository started as a fork of
 - [Delta](https://github.com/dandavison/delta)
 - [TUICR](https://github.com/agavra/tuicr)
 
-Install the command-line dependencies with Homebrew and `pipx`:
+The included installer handles the Homebrew and `pipx` dependencies. To install
+them manually instead:
 
 ```bash
 brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint lazygit git-delta tuicr \
@@ -36,27 +37,32 @@ will work, but icon alignment and text weight may differ.
 
 ## Use It as Your Default Neovim Configuration
 
-Back up an existing configuration first, if you have one:
+Clone the repository into your development directory and run the installer:
 
 ```bash
-mv ~/.config/nvim ~/.config/nvim.backup
+git clone https://github.com/jjonesdev/ios-dev-starter-nvim.git \
+  ~/Developer/ios-dev-starter-nvim
+cd ~/Developer/ios-dev-starter-nvim
+./install.sh
 ```
 
-Then clone this repository into Neovim's default configuration directory:
+The installer:
 
-```bash
-git clone https://github.com/jjonesdev/ios-dev-starter-nvim.git ~/.config/nvim
-nvim
-```
+- installs missing formulae from `Brewfile` without upgrading existing ones
+- installs `pymobiledevice3` with `pipx` when it is missing
+- safely backs up an existing `~/.config/nvim`
+- links `~/.config/nvim` to the cloned repository
+- installs the pinned Neovim plugins
 
-Lazy.nvim will install the plugins on the first launch. The custom
-`xcode-dark-hc` colorscheme is already selected in `init.lua`, so no additional
-theme configuration is required.
+It is safe to rerun after updating the repository. The custom `xcode-dark-hc`
+colorscheme is already selected in `init.lua`, so no additional theme
+configuration is required.
 
 To update the configuration later:
 
 ```bash
-git -C ~/.config/nvim pull --ff-only
+git -C ~/Developer/ios-dev-starter-nvim pull --ff-only
+~/Developer/ios-dev-starter-nvim/install.sh
 ```
 
 ### Use Only the Theme in Another Configuration
