@@ -112,12 +112,21 @@ Press `<C-r>` inside the device picker to refresh its device list.
 
 ## Key Bindings
 
-`<leader>` is the Space key. Pause after pressing it to open WhichKey, or press
-`<leader>?` to show buffer-local mappings.
+`<leader>` is the Space key. Tap it once and pause to open WhichKey. Press
+`<leader>x` for the complete iOS development hub or `<leader>?` to open the
+complete leader map immediately.
+
+The `<leader>x` hub contains the Xcode actions below plus:
+
+- `<leader>xD` — debugging
+- `<leader>xn` — navigation and search
+- `<leader>xm` — formatting, linting, messages, and saving
+
+The original shorter bindings remain available.
 
 ### Xcode
 
-- `<leader>X` — show all Xcodebuild actions
+- `<leader>xo` — open the full Xcode Actions picker
 - `<leader>xf` — manage the Xcode project
 - `<leader>xb` — build
 - `<leader>xB` — build for testing

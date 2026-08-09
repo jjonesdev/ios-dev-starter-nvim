@@ -3,7 +3,7 @@ return {
   dependencies = { "nvim-tree/nvim-web-devicons" },
   event = { "BufReadPre", "BufNewFile" },
   keys = {
-    { "<leader>tt", "<cmd>Trouble quickfix toggle<cr>", { desc = "Open a quickfix" } },
+    { "<leader>tt", "<cmd>Trouble quickfix toggle<cr>", desc = "Toggle quickfix results" },
   },
 
   opts = {},
