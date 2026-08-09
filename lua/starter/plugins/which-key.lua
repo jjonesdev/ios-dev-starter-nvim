@@ -21,6 +21,7 @@ return {
       -- makes the complete menu available before xcodebuild.nvim is loaded.
       { "<leader>xo", desc = "Open all Xcode actions" },
       { "<leader>xf", desc = "Manage the Xcode project" },
+      { "<leader>xg", desc = "Open LazyGit" },
       { "<leader>xb", desc = "Build" },
       { "<leader>xB", desc = "Build for testing" },
       { "<leader>xr", desc = "Build and run" },
