@@ -20,11 +20,12 @@ This repository started as a fork of
 - [SwiftFormat](https://github.com/nicklockwood/SwiftFormat)
 - [xcbeautify](https://github.com/cpisciotta/xcbeautify)
 - [LazyGit](https://github.com/jesseduffield/lazygit)
+- [Delta](https://github.com/dandavison/delta)
 
 Install the command-line dependencies with Homebrew and `pipx`:
 
 ```bash
-brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint lazygit \
+brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint lazygit git-delta \
   pipx ripgrep fd jq coreutils
 pipx install pymobiledevice3
 ```
@@ -129,7 +130,6 @@ The original shorter bindings remain available.
 
 - `<leader>xo` — open the full Xcode Actions picker
 - `<leader>xf` — manage the Xcode project
-- `<leader>xg` — open LazyGit
 - `<leader>xb` — build
 - `<leader>xB` — build for testing
 - `<leader>xr` — build and run
@@ -142,6 +142,12 @@ The original shorter bindings remain available.
 - `<leader>xc` — toggle code coverage
 - `<leader>xC` — show the code coverage report
 - `<leader>xq` — show the quickfix list
+
+### Git
+
+- `<leader>gg` — open LazyGit
+
+LazyGit uses Delta for syntax-highlighted diff previews when Delta is installed.
 
 ### Debugging
 
