@@ -8,9 +8,6 @@ return {
     vim.g.loaded_netrw = 1
     vim.g.loaded_netrwPlugin = 1
 
-    -- change color for arrows in tree to light blue
-    vim.cmd([[ highlight NvimTreeIndentMarker guifg=#3FC5FF ]])
-
     -- configure nvim-tree
     nvimtree.setup({
       open_on_tab = true,
@@ -23,6 +20,7 @@ return {
       },
       -- change folder arrow icons
       renderer = {
+        highlight_opened_files = "name",
         indent_markers = {
           enable = true,
         },

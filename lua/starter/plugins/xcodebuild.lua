@@ -1,7 +1,8 @@
 local progress_handle
 
 return {
-  "wojciech-kulik/xcodebuild.nvim",
+  "jjonesdev/xcodebuild.nvim",
+  branch = "codex/xcode-27-destinations",
   dependencies = {
     "nvim-telescope/telescope.nvim",
     "MunifTanjim/nui.nvim",

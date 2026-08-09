@@ -1,37 +1,29 @@
+local languages = {
+  "json",
+  "yaml",
+  "markdown",
+  "markdown_inline",
+  "lua",
+  "gitignore",
+  "swift",
+}
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    event = { "BufReadPre", "BufNewFile" },
+    lazy = false,
     build = ":TSUpdate",
-    dependencies = {
-      "windwp/nvim-ts-autotag",
-    },
     config = function()
-      local treesitter = require("nvim-treesitter.configs")
+      local treesitter = require("nvim-treesitter")
 
-      treesitter.setup({
-        incremental_selection = {
-          enable = false,
-          keymaps = {
-            scope_incremental = "a",
-            node_decremental = "z",
-          },
-        },
-        highlight = {
-          enable = true,
-        },
-        -- indent = { enable = true },
-        autotag = { enable = false },
-        ensure_installed = {
-          "json",
-          "yaml",
-          "markdown",
-          "markdown_inline",
-          "lua",
-          "gitignore",
-          "swift",
-        },
-        auto_install = true,
+      treesitter.setup({})
+      treesitter.install(languages)
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = languages,
+        callback = function()
+          vim.treesitter.start()
+        end,
       })
     end,
   },

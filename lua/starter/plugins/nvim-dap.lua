@@ -32,7 +32,7 @@ end
 return {
   "mfussenegger/nvim-dap",
   dependencies = {
-    "wojciech-kulik/xcodebuild.nvim",
+    "jjonesdev/xcodebuild.nvim",
   },
   config = function()
     local xcodebuild = require("xcodebuild.integrations.dap")
