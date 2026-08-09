@@ -21,11 +21,12 @@ This repository started as a fork of
 - [xcbeautify](https://github.com/cpisciotta/xcbeautify)
 - [LazyGit](https://github.com/jesseduffield/lazygit)
 - [Delta](https://github.com/dandavison/delta)
+- [TUICR](https://github.com/agavra/tuicr)
 
 Install the command-line dependencies with Homebrew and `pipx`:
 
 ```bash
-brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint lazygit git-delta \
+brew install neovim xcp xcode-build-server xcbeautify swiftformat swiftlint lazygit git-delta tuicr \
   pipx ripgrep fd jq coreutils
 pipx install pymobiledevice3
 ```
@@ -146,8 +147,11 @@ The original shorter bindings remain available.
 ### Git
 
 - `<leader>gg` — open LazyGit
+- `<leader>gr` — review uncommitted changes in TUICR
 
 LazyGit uses Delta for syntax-highlighted diff previews when Delta is installed.
+In TUICR, press `c` to leave a line-level comment or `y` to copy the complete,
+structured review for an agent.
 
 ### Debugging
 
