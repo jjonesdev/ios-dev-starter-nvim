@@ -8,6 +8,7 @@ return {
       { "<leader>b", group = "Buffers & breakpoints" },
       { "<leader>d", group = "Debug & diagnostics" },
       { "<leader>f", group = "Find" },
+      { "<leader>g", group = "Git" },
       { "<leader>l", group = "Lazy" },
       { "<leader>m", group = "Tools & messages" },
       { "<leader>s", group = "Splits" },
